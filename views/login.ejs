@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود | چت روم</title>
+  <link rel="stylesheet" href="/css/auth.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-wrapper">
+
+    <div class="form-panel">
+      <div class="auth-card-wrapper">
+        <div class="auth-card">
+          <div class="auth-logo">
+            <span class="logo-dot"></span>
+            چت روم
+          </div>
+
+          <h1>خوش برگشتی!</h1>
+          <p class="auth-sub">برای ادامه وارد حساب کاربری‌ات شو</p>
+
+          <% if (error) { %>
+            <div class="auth-error"><%= error %></div>
+          <% } %>
+
+          <form method="POST" action="/login" class="auth-form">
+            <label>
+              ایمیل
+              <input type="email" name="email" placeholder="you@example.com" required autofocus>
+            </label>
+
+            <label>
+              رمز عبور
+              <input type="password" name="password" placeholder="••••••••" required>
+            </label>
+
+            <button type="submit" class="auth-btn">ورود</button>
+          </form>
+          <p class="auth-footer">
+            حساب کاربری نداری؟ <a href="/register">ثبت‌نام کن</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual-panel">
+      <div class="visual-eyebrow">
+        <span class="dot"></span>
+        هم‌اکنون آنلاین
+      </div>
+      <h2>گفتگوهای <span>زنده و بی‌وقفه</span> با جامعه‌ات</h2>
+      <p class="visual-desc">به جمعی بپیوند که همین الان در حال گفتگو هستن. پیام بفرست، ببین کی آنلاینه، همه‌چیز آنی و زنده.</p>
+
+      <div class="bubble-stage">
+        <div class="bubble-float accent" style="top: 12%; right: 8%; animation-delay: 0.1s;">سلام! چطوری؟ 👋</div>
+        <div class="bubble-float teal" style="top: 30%; right: 45%; animation-delay: 0.5s;">امروز چه خبرا؟</div>
+        <div class="bubble-float accent" style="top: 50%; right: 15%; animation-delay: 0.9s;">بریم شروع کنیم 🚀</div>
+        <div class="bubble-float teal" style="top: 68%; right: 55%; animation-delay: 1.3s;">عالیه! 😄</div>
+      </div>
+
+      <div class="typing-preview">
+        <span>سارا در حال تایپ است</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

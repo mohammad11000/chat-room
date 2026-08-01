@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>چت روم</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="chat-app">
+
+  
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          چت روم
+        </div>
+      </div>
+
+      <div class="online-count">
+        <span class="pulse"></span>
+        <span id="onlineCount">0</span> نفر آنلاین
+      </div>
+
+      <ul class="user-list" id="userList">
+        <!-- با جاوااسکریپت و به‌صورت real-time پر می‌شود -->
+      </ul>
+    </aside>
+
+    <!-- بخش اصلی چت -->
+    <main class="chat-main">
+
+      <header class="chat-header">
+        <button class="menu-btn" id="menuBtn" aria-label="نمایش کاربران">☰</button>
+        <div class="room-info">
+          <h2><%= roomName %></h2>
+          <p class="room-sub">به‌عنوان <strong><%= username %></strong> وارد شدید</p>
+        </div>
+        <form action="/logout" method="POST">
+          <button type="submit" class="leave-btn">خروج</button>
+        </form>
+      </header>
+
+      <section class="messages" id="messages">
+        <% messages.forEach(function(msg) { %>
+          <div class="message <%= msg.user === username ? 'me' : '' %>">
+            <div class="message-avatar" style="background: <%= msg.color %>">
+              <%= msg.user.charAt(0).toUpperCase() %>
+            </div>
+            <div class="message-body">
+              <div class="message-meta">
+                <span class="message-user"><%= msg.user %></span>
+                <span class="message-time"><%= msg.time %></span>
+              </div>
+              <div class="message-text"><%= msg.text %></div>
+            </div>
+          </div>
+        <% }) %>
+      </section>
+
+      <div class="typing-indicator" id="typingIndicator"></div>
+
+      <form class="message-form" id="messageForm">
+        <input
+          type="text"
+          id="messageInput"
+          class="message-input"
+          placeholder="پیام خود را بنویسید..."
+          autocomplete="off"
+          maxlength="1000"
+          required
+        />
+        <button type="submit" class="send-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 20L21 12L4 4L6 12L4 20Z" fill="currentColor"/>
+          </svg>
+        </button>
+      </form>
+
+    </main>
+  </div>
+
+
+  <script>
+  window.CURRENT_USER = <%- JSON.stringify({ username: username, color: color }) %>;
+  </script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/chat.js"></script>
+</body>
+</html>

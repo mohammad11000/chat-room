@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ثبت‌نام | چت روم</title>
+  <link rel="stylesheet" href="/css/auth.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-wrapper">
+
+    <div class="form-panel">
+      <div class="auth-card-wrapper">
+        <div class="auth-card">
+          <div class="auth-logo">
+            <span class="logo-dot"></span>
+            چت روم
+          </div>
+
+          <h1>ساخت حساب کاربری</h1>
+          <p class="auth-sub">چند ثانیه‌ای عضو شو و به چت‌روم بپیوند</p>
+
+          <% if (error) { %>
+            <div class="auth-error"><%= error %></div>
+          <% } %>
+
+          <form method="POST" action="/register" class="auth-form">
+            <label>
+              ایمیل
+              <input type="email" name="email" placeholder="you@example.com" required autofocus>
+            </label>
+
+            <label>
+              نام نمایشی
+              <input type="text" name="displayName" placeholder="مثلاً: علی" minlength="2" maxlength="20" required>
+            </label>
+
+            <label>
+              رمز عبور
+              <input type="password" name="password" placeholder="حداقل ۶ کاراکتر" minlength="6" required>
+            </label>
+
+            <label>
+              تکرار رمز عبور
+              <input type="password" name="confirmPassword" placeholder="رمز عبور را دوباره وارد کنید" minlength="6" required>
+            </label>
+
+            <button type="submit" class="auth-btn">ثبت‌نام</button>
+          </form>
+
+          <p class="auth-footer">
+            قبلاً حساب ساختی؟ <a href="/login">وارد شو</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual-panel">
+      <div class="visual-eyebrow">
+        <span class="dot"></span>
+        هم‌اکنون آنلاین
+      </div>
+      <h2>یه <span>جامعه‌ی زنده</span> منتظرته</h2>
+      <p class="visual-desc">همین الان عضو شو، اسمت رو انتخاب کن و اولین پیامت رو بفرست.</p>
+
+      <div class="bubble-stage">
+        <div class="bubble-float accent" style="top: 15%; right: 10%; animation-delay: 0.1s;">خوش اومدی! 🎉</div>
+        <div class="bubble-float teal" style="top: 35%; right: 50%; animation-delay: 0.5s;">اسمت چیه؟</div>
+        <div class="bubble-float accent" style="top: 55%; right: 20%; animation-delay: 0.9s;">بزن بریم 🚀</div>
+        <div class="bubble-float teal" style="top: 70%; right: 58%; animation-delay: 1.3s;">همینجاست 😊</div>
+      </div>
+
+      <div class="typing-preview">
+        <span>علی در حال تایپ است</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
